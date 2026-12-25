@@ -3,6 +3,8 @@ holdings.json
 out.json
 brief.json
 live.json
+key.json
+*.jsonl
 db/
 old/
 __pycache__/
