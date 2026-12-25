@@ -20,7 +20,12 @@ Work dir: W=/tmp/portfolio-run (rm -rf then mkdir each run). Scripts: /mnt/proje
 6. `python3 -I build.py final $W/out.json $W/holdings.json $W/brief.json $W/live.json` (CRYPTO ONLY run: append `$W/old/meta/live.json` so non-crypto data is kept; in step 5 rewrite the brief around crypto news and keep still-relevant earlier items).
 7. ArtifactData `set` collection `meta`, doc_id `live`, file_path $W/live.json, if_version = version from step 1 (omit only if it did not exist).
 8. If `resolved` in out.json found a symbol/ticker for a holding with none, also `update` that holdings doc with `symbol`/`ticker` (pin its version). Crypto prices come from CoinDCX (Veer's exchange; <TICKER>INR, else <TICKER>USDT x USDTINR), CoinGecko only as fallback.
-9. End with no_reply_needed. Post in the thread only if the run fails twice.
+9. Update the website https://vxxrc.github.io/portfolio-tracker/ (Veer's request, 25 Dec 2026):
+   - Read `setup/key` from the sign-in artifact, slug a1503c17-ae0d-4cd9-9f8e-4794b915322c (`db_get`, as_file true). If it does not exist, skip this step: Veer has not set the sign-in yet. This document holds a public key and an encrypted key, never the password.
+   - Call `add_repo` for vxxrc/portfolio-tracker with access push (once per session; harmless to repeat). The repository is PUBLIC: only the encrypted docs/data.json may be pushed.
+   - `bash /mnt/project-files/portfolio/publish_site.sh <holdings> $W/live.json <key file>`, where <holdings> is $W/db/holdings or the db_list file. It encrypts, then pushes.
+   - If this step fails, the artifact is still up to date: do not repeat the refresh. Post once in the thread that the website was not updated, and why.
+10. End with no_reply_needed. Post in the thread only if the run fails twice, or step 9 says so.
 
 ## If ArtifactData is unavailable (claude-artifacts MCP tools)
 Artifact slug: e512adee-7c27-40a3-985e-ebe4458b7deb.
