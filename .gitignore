@@ -1,0 +1,9 @@
+# Personal data and refresh output: never commit
+holdings.json
+out.json
+brief.json
+live.json
+db/
+old/
+__pycache__/
+.DS_Store
